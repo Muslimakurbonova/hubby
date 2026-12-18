@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f3">
+<meta name="description" content="A little love story made with love for Abbosaka.">
+<meta property="og:title" content="Our Little Universe ❤️">
+<meta property="og:description" content="Our story. Our memories. Our forever.">
+<title>Our Little Universe ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap');
+
+:root {
+  --pink: #d77c99;
+  --dark: #613c4c;
+  --cream: #fff8f7;
+  --light: #fbe8ec;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(255,239,242,.72),rgba(255,239,242,.82)),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
+  padding: 30px 20px;
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 9vw, 85px);
+  color: #bd6c88;
+  margin: 20px 0 10px;
+}
+
+.hero h2 {
+  font-size: clamp(23px, 5vw, 36px);
+  font-weight: 400;
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.button {
+  display: inline-block;
+  background: #c97791;
+  color: white;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 35px;
+  margin-top: 30px;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.button:hover {
+  background: #a95673;
+  transform: translateY(-3px);
+}
+
+.section-title {
+  font-size: clamp(32px, 6vw, 48px);
+  color: #bd6c88;
+  margin-bottom: 20px;
+}
+
+.description {
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.story {
+  background: white;
+}
+
+.memory-grid {
+  max-width: 950px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.memory-card {
+  background: #fff7f8;
+  border-radius: 20px;
+  padding: 28px 20px;
+  box-shadow: 0 8px 25px rgba(150,80,100,.08);
+  transition: .3s;
+}
+
+.memory-card:hover {
+  transform: translateY(-6px);
+}
+
+.memory-card .emoji {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.memory-card h3 {
+  color: #bd6c88;
+  margin-bottom: 12px;
+  font-size: 23px;
+}
+
+.memory-card p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.photos {
+  background: #fff0f3;
+}
+
+.photo-grid {
+  max-width: 900px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(150,80,100,.12);
+  background: #f8dfe6;
+}
+
+.photo-grid .photo-note {
+  display: none;
+  color: #9b6376;
+  background: #fff;
+  border: 1px dashed #d9a5b5;
+  border-radius: 20px;
+  padding: 24px 14px;
+  min-height: 180px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.love-list {
+  max-width: 550px;
+  margin: 30px auto;
+  text-align: left;
+}
+
+.love-list p {
+  padding: 14px;
+  margin: 10px 0;
+  background: white;
+  border-radius: 15px;
+  font-size: 14px;
+}
+
+.letter {
+  background: white;
+}
+
+.letter-box {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 35px 25px;
+  background: #fff6f7;
+  border: 1px solid #f3d5dd;
+  border-radius: 22px;
+  line-height: 2.1;
+  font-size: 15px;
+}
+
+.secret {
+  background: linear-gradient(135deg,#f9dce5,#fff5f4);
+}
+
+#secretMessage {
+  display: none;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  line-height: 2;
+  animation: appear 1s ease;
+}
+
+footer {
+  background: #bd6c88;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  font-size: 13px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  pointer-events: none;
+  z-index: 10;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@media(max-width:600px) {
+  section { padding: 65px 18px; }
+  .letter-box { padding: 25px 18px; font-size: 14px; }
+  .photo-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .photo-grid img { height: auto; max-height: 480px; aspect-ratio: 4 / 5; }
+  .hero { min-height: 100svh; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <p class="small">A little surprise made with love</p>
+
+  <h1>Our Little Universe</h1>
+
+  <h2>Abbosxon & Muslimaxon ♡</h2>
+
+  <p>
+    You are my favorite story, my happiest place.❤️
+  </p>
+
+  <a href="#story" class="button">Open our story ♡</a>
+</section>
+
+<!-- OUR STORY -->
+<section class="story" id="story">
+  <h2 class="section-title">Our Love Story</h2>
+
+  <p class="description">
+    Every love story is beautiful, but ours is my favorite.
+    I don't know how the universe brought us together,
+    but I'm forever grateful that it did. 
+  </p>
+
+  <div class="memory-grid">
+
+    <div class="memory-card">
+      <div class="emoji">🌸</div>
+      <h3>The Beginning</h3>
+      <p>
+        Remember when our story first began?
+        I never imagined you would become
+        so special to me.
+      </p>
+    </div>
+
+    <div class="memory-card">
+      <div class="emoji">💕</div>
+      <h3>Our Moments</h3>
+      <p>
+        Every laugh, every conversation,
+        every little moment with you
+        means the world to me.
+      </p>
+    </div>
+
+    <div class="memory-card">
+      <div class="emoji">♾️</div>
+      <h3>Our Forever</h3>
+      <p>
+        This is not just a love story.
+        It's a story I want to keep writing
+        with you, forever.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="photos">
+  <h2 class="section-title">Our Memories 📸</h2>
+
+  <p class="description">
+    Little moments, endless memories.
+    These are some of the memories I want
+    to keep close to my heart.❤️
+  </p>
+
+  <div class="photo-grid">
+
+    <!-- Put your photos in the images folder using these exact filenames. -->
+    <div>
+      <img src="images/photo1.jpeg" alt="Our first memory"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-note">Add your first photo as images/photo1.jpg</div>
+    </div>
+    <div>
+      <img src="images/photo2.jpg" alt="Our second memory"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-note">Add your second photo as images/photo2.jpg</div>
+    </div>
+    <div>
+      <img src="images/photo3.jpeg" alt="Our favorite memory"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-note">Add your third photo as images/photo3.jpg</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY I LOVE YOU -->
+<section>
+  <h2 class="section-title">Why I Love You ❤️</h2>
+
+  <p class="description">
+    There are a million reasons, but here are a few...
+  </p>
+
+  <div class="love-list">
+    <p>💗 Your smile makes my day better.</p>
+    <p>💗 You make me feel loved and safe.</p>
+    <p>💗 I love the way you make me laugh.</p>
+    <p>💗 I love being your person.</p>
+    <p>💗 Because you are YOU, Abbosaka.</p>
+    <p>💗 To bite your delicious hands every day.</p>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter">
+  <h2 class="section-title">A Letter For You 💌</h2>
+
+  <div class="letter-box">
+    <h3>My Dearest Abbosaka,</h3>
+    <br>
+
+    Jonim man sizi yaxhsi koraman❤️ i hichqachon afsuslanmiman mani ushanda uchrashuvga chiqarishkanligiga, i oyijonim "yana bitta sorab korin qizizdan" diganlari uchun bizanikiga keganila uchun Allohim aynan sizi manga, mani sizga taqdir qilib juft halol qilib yaratkani uchun, ayni hayotimi zor paytida bizani uchrashtirgani uchun Allohimga behisob shukur Alhamdulillah, bilaman idealniymasman no harakat qilaman yaxshi rafiqa bolishka yaxshi kelin bolishka yaxshi ona bolishka Xudoxoxlasa farzandlarimizga zor tarbiya beramiza va sizga oyijonga hurmatim oshsa oshadi tushmidi hardoyim silani yaxshi koraman sizga etmohchi boganim bilaman hali kichkinaman kop narsaga aqlim yetmasligi mumkun dunyo qarashim haligacham ulg'aymagan bolshi mumkun hammma narsani rozoviy achkida korshim mumkun zor dib oylagan narsam teskari bolshi mumkun osha payt urshmasdan mani prosto togilen qancha hato qisamam mani tori chunib hatoni osha zahoti hal qililu birbirimizdan hafa bomasdan uhlilu ozi hichqachon hafayam bomilu, hardoyim birbirimizi bitada chunilu hardaoyim birbirimizi sevib sevilib hurmatqilib orzularimizi hohishlarimizi amalga oshirilu
+
+    <br><br>
+
+    <h3>With all my love,</h3>
+    Your forever girl shketchez❤️
+  </div>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section class="secret">
+  <h2 class="section-title">One Last Surprise... 🎁</h2>
+
+  <p class="description">
+    Abbosaka, there is something else
+    I want you to know...
+  </p>
+
+  <button class="button" onclick="revealSecret()">
+    Click for your surprise ❤️
+  </button>
+
+  <div id="secretMessage">
+    <h2>It's Always You. ❤️</h2>
+    <br>
+
+    In every lifetime, in every universe,
+    in every version of my story...
+
+    <br><br>
+
+    I would still find you.
+    I would still choose you.
+
+    <br><br>
+
+    Siz mening eng katta baxtimsiz.
+    I love you more than words can say.
+
+    <br><br>
+
+    Forever yours. ♡
+  </div>
+</section>
+
+<footer>
+  Made with endless love for Abbosaka ❤️
+  <br><br>
+  Our story. Our memories. Our forever.
+  <br>
+  © Just us ♡
+</footer>
+
+<script>
+function revealSecret() {
+  const message = document.getElementById("secretMessage");
+
+  message.style.display = "block";
+
+  message.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  for (let i = 0; i < 20; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","💖","🌸"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+// Floating hearts
+setInterval(createHeart, 1800);
+</script>
+
+</body>
+</html>
